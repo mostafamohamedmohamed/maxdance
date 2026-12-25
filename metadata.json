@@ -1,0 +1,6 @@
+{
+  "name": "Cadence",
+  "description": "Digital music, podcast, and audiobook streaming service with curated discovery, live catalog search, and synced cloud library.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,120 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated listener profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "photoUrl", "createdAt", "updatedAt"]
+    },
+    "LikedItem": {
+      "title": "LikedItem",
+      "description": "A song, podcast, or audiobook saved to the user's library.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mediaType": { "type": "string", "enum": ["music", "podcast", "audiobook"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "creator": { "type": "string", "maxLength": 120 },
+        "collectionName": { "type": "string", "maxLength": 160 },
+        "artworkUrl": { "type": "string", "maxLength": 600 },
+        "previewUrl": { "type": "string", "maxLength": 800 },
+        "feedUrl": { "type": "string", "maxLength": 800 },
+        "genre": { "type": "string", "maxLength": 60 },
+        "durationSec": { "type": "integer" },
+        "releaseYear": { "type": "string", "maxLength": 10 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "ownerId", "mediaType", "title", "creator", "collectionName", "artworkUrl", "previewUrl", "feedUrl", "genre", "durationSec", "releaseYear", "createdAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "A custom playlist owned by a listener.",
+      "type": "object",
+      "properties": {
+        "playlistId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "accentTone": { "type": "string", "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["playlistId", "ownerId", "name", "description", "accentTone", "createdAt", "updatedAt"]
+    },
+    "PlaylistTrack": {
+      "title": "PlaylistTrack",
+      "description": "A track, episode, or audiobook chapter belonging to a playlist.",
+      "type": "object",
+      "properties": {
+        "trackId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "playlistId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mediaType": { "type": "string", "enum": ["music", "podcast", "audiobook"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "creator": { "type": "string", "maxLength": 120 },
+        "collectionName": { "type": "string", "maxLength": 160 },
+        "artworkUrl": { "type": "string", "maxLength": 600 },
+        "previewUrl": { "type": "string", "maxLength": 800 },
+        "feedUrl": { "type": "string", "maxLength": 800 },
+        "genre": { "type": "string", "maxLength": 60 },
+        "durationSec": { "type": "integer" },
+        "releaseYear": { "type": "string", "maxLength": 10 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackId", "ownerId", "playlistId", "itemId", "mediaType", "title", "creator", "collectionName", "artworkUrl", "previewUrl", "feedUrl", "genre", "durationSec", "releaseYear", "addedAt"]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "Recently played track, episode, or audiobook with resume progress.",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mediaType": { "type": "string", "enum": ["music", "podcast", "audiobook"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "creator": { "type": "string", "maxLength": 120 },
+        "collectionName": { "type": "string", "maxLength": 160 },
+        "artworkUrl": { "type": "string", "maxLength": 600 },
+        "previewUrl": { "type": "string", "maxLength": 800 },
+        "feedUrl": { "type": "string", "maxLength": 800 },
+        "genre": { "type": "string", "maxLength": 60 },
+        "durationSec": { "type": "integer" },
+        "progressSec": { "type": "integer" },
+        "releaseYear": { "type": "string", "maxLength": 10 },
+        "playedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "ownerId", "mediaType", "title", "creator", "collectionName", "artworkUrl", "previewUrl", "feedUrl", "genre", "durationSec", "progressSec", "releaseYear", "playedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile isolated to its owner."
+    },
+    "/users/{userId}/likedItems/{itemId}": {
+      "schema": { "$ref": "#/entities/LikedItem" },
+      "description": "Songs, podcasts, and audiobooks saved by the user."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "Custom user playlists."
+    },
+    "/users/{userId}/playlists/{playlistId}/tracks/{trackId}": {
+      "schema": { "$ref": "#/entities/PlaylistTrack" },
+      "description": "Tracks inside a user playlist."
+    },
+    "/users/{userId}/history/{itemId}": {
+      "schema": { "$ref": "#/entities/HistoryEntry" },
+      "description": "Recently played audio items and resume timestamps."
+    }
+  }
+}
